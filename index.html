@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine · 14 февраля</title>
+  <style>
+    /* ===== СБРОС И БАЗОВЫЕ ПЕРЕМЕННЫЕ ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    }
+
+    :root {
+      --bordeaux: #6B0F1A;
+      --blush: #FFD1DC;
+      --gold: #D4AF37;
+      --white: #FFFFFF;
+      --bg-light: #fff9fa;
+      --shadow: 0 12px 28px rgba(107, 15, 26, 0.06), 0 4px 12px rgba(0, 0, 0, 0.02);
+      --border-radius-card: 24px;
+      --transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: #2e2e2e;
+      line-height: 1.5;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ===== ФОН С ПАТТЕРНОМ (мелкие сердечки) ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      background-image: url('data:image/svg+xml;utf8,<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M20 30.5L9.5 20.5C7.5 18.5 7 15 9.5 12.5C11.5 10.5 15 10.5 17.5 12.5L20 15L22.5 12.5C25 10.5 28.5 10.5 30.5 12.5C33 15 32.5 18.5 30.5 20.5L20 30.5Z" fill="%23FFD1DC" opacity="0.25"/></svg>');
+      background-repeat: repeat;
+      background-size: 38px 38px;
+      z-index: -2;
+    }
+
+    /* ===== КОНТЕЙНЕР ===== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* ===== ШАПКА ===== */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0 20px;
+      flex-wrap: wrap;
+      gap: 16px 32px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--bordeaux);
+      border-right: 3px solid var(--gold);
+      padding-right: 20px;
+      line-height: 1.2;
+    }
+    .logo span {
+      font-weight: 300;
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 36px;
+      font-weight: 500;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--bordeaux);
+      font-size: 1.1rem;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.2s ease;
+    }
+    .nav-menu a:hover {
+      color: var(--gold);
+    }
+    .nav-menu a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== ГЛАВНЫЙ ЭКРАН (HERO) ===== */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 40px 0 60px;
+      flex-wrap: wrap;
+    }
+    .hero-content {
+      flex: 1 1 400px;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 4.6rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--bordeaux);
+      margin-bottom: 18px;
+      text-shadow: 0 2px 5px rgba(212, 175, 55, 0.15);
+    }
+    .hero p {
+      font-size: 1.3rem;
+      color: #4a4a4a;
+      max-width: 520px;
+      margin-bottom: 32px;
+      border-left: 4px solid var(--gold);
+      padding-left: 24px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 0 40px 40px 0;
+    }
+
+    /* кнопка золотая */
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--bordeaux);
+      font-weight: 600;
+      font-size: 1.2rem;
+      padding: 16px 42px;
+      border-radius: 60px;
+      text-decoration: none;
+      box-shadow: 0 8px 16px rgba(212, 175, 55, 0.3);
+      transition: var(--transition);
+      border: 2px solid transparent;
+      letter-spacing: 0.5px;
+    }
+    .btn-gold:hover {
+      background: transparent;
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px rgba(212, 175, 55, 0.25);
+    }
+
+    /* векторная графика (два сердца) */
+    .hero-graphic {
+      flex: 1 1 260px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .heart-svg {
+      max-width: 280px;
+      width: 100%;
+      filter: drop-shadow(0 10px 20px rgba(107, 15, 26, 0.1));
+    }
+    .heart-svg path {
+      fill: var(--bordeaux);
+      transition: fill 0.3s;
+    }
+    .heart-svg path.small-heart {
+      fill: var(--gold);
+    }
+
+    /* ===== БЛОК ИДЕИ (КАРТОЧКИ) ===== */
+    .ideas-section {
+      padding: 70px 0 80px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 500;
+      color: var(--bordeaux);
+      margin-bottom: 54px;
+      position: relative;
+    }
+    .section-title:after {
+      content: '✨';
+      font-size: 2rem;
+      margin-left: 12px;
+      opacity: 0.8;
+    }
+
+    .cards-grid {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: var(--white);
+      backdrop-filter: blur(2px);
+      border-radius: var(--border-radius-card);
+      padding: 32px 24px 28px;
+      flex: 1 1 260px;
+      max-width: 320px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 209, 220, 0.6);
+      transition: var(--transition);
+      cursor: default;
+    }
+    .card:hover {
+      transform: translateY(-16px) scale(1.02);
+      box-shadow: 0 30px 40px rgba(107, 15, 26, 0.12);
+      border-color: var(--gold);
+    }
+    .card-icon {
+      font-size: 4rem;
+      line-height: 1;
+      margin-bottom: 20px;
+      display: inline-block;
+      background: var(--blush);
+      padding: 10px 20px 0 20px;
+      border-radius: 80px;
+    }
+    .card h3 {
+      font-size: 1.8rem;
+      color: var(--bordeaux);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .card p {
+      color: #5f5f5f;
+      font-size: 1rem;
+      border-top: 1px dashed var(--gold);
+      padding-top: 16px;
+      margin-top: 8px;
+    }
+
+    /* ===== ФУТЕР ===== */
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 32px 0 40px;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      margin-top: 30px;
+    }
+    .copyright {
+      color: var(--bordeaux);
+      font-weight: 300;
+      font-size: 1.1rem;
+    }
+    .social-links {
+      display: flex;
+      gap: 24px;
+    }
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1px solid var(--blush);
+      transition: var(--transition);
+      color: var(--bordeaux);
+      font-size: 1.6rem;
+      text-decoration: none;
+      line-height: 1;
+    }
+    .social-icon:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: white;
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    /* ===== АНИМАЦИЯ ПАДАЮЩИХ СЕРДЕЦ (PARTICLE) ===== */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .heart-particle {
+      position: absolute;
+      font-size: 1.6rem;
+      opacity: 0.35;
+      color: var(--bordeaux);
+      animation: fall linear infinite;
+      user-select: none;
+      filter: drop-shadow(0 0 3px var(--gold));
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.4; }
+      80% { opacity: 0.5; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ===== АДАПТИВНОСТЬ ===== */
+    @media screen and (max-width: 800px) {
+      .container { padding: 0 24px; }
+      .hero { flex-direction: column; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; border-left: none; padding-left: 0; border-bottom: 3px solid var(--gold); border-radius: 0; padding-bottom: 12px; }
+      .nav-menu { gap: 24px; }
+    }
+    @media screen and (max-width: 550px) {
+      header { flex-direction: column; align-items: flex-start; }
+      .logo { border-right: none; border-bottom: 2px solid var(--gold); padding-right: 0; padding-bottom: 10px; width: 100%; }
+      .nav-menu { width: 100%; justify-content: space-around; gap: 0; }
+      .card { max-width: 100%; }
+      .btn-gold { width: 100%; text-align: center; }
+    }
+    @media screen and (max-width: 380px) {
+      .nav-menu { flex-wrap: wrap; row-gap: 10px; }
+      .nav-menu a { width: 100%; text-align: center; background: rgba(255,255,240,0.5); padding: 6px; border-radius: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Фиксированный слой падающих сердечек -->
+  <div class="floating-hearts" id="heartContainer"></div>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="logo">Be My <span>Valentine</span></div>
+      <nav class="nav-menu">
+        <a href="#">Главная</a>
+        <a href="#">Идеи</a>
+        <a href="#">Контакты</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>С Днем всех влюбленных!</h1>
+        <p>14 февраля — день, когда сердце говорит громче слов.</p>
+        <a href="#" class="btn-gold">Сделать сюрприз ✨</a>
+      </div>
+      <div class="hero-graphic">
+        <!-- минималистичные два переплетающихся сердца (svg) -->
+        <svg class="heart-svg" viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 65L25 40C20 35 18 28 22 22C26 16 34 15 40 20L50 30L60 20C66 15 74 16 78 22C82 28 80 35 75 40L50 65Z" fill="#6B0F1A" opacity="0.9"/>
+          <path d="M50 58L30 38C26.5 34.5 25 30 28 26C31 22 36.5 21.5 40.5 25.5L50 35L59.5 25.5C63.5 21.5 69 22 72 26C75 30 73.5 34.5 70 38L50 58Z" fill="#FFD1DC" opacity="0.9"/>
+          <circle cx="72" cy="28" r="3" fill="#D4AF37" class="small-heart"/>
+          <circle cx="28" cy="28" r="3" fill="#D4AF37" class="small-heart"/>
+          <path d="M45 78 L50 85 L55 78" stroke="#D4AF37" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- БЛОК ИДЕИ ДЛЯ ПОДАРКОВ -->
+    <section class="ideas-section">
+      <h2 class="section-title">Идеи для подарков</h2>
+      <div class="cards-grid">
+        <!-- карточка 1: Романтический ужин -->
+        <div class="card">
+          <div class="card-icon">🍷🍽️</div>
+          <h3>Романтический ужин</h3>
+          <p>Домашний или в ресторане — атмосфера нежного света и вкусных блюд.</p>
+        </div>
+        <!-- карточка 2: Сертификат на впечатления -->
+        <div class="card">
+          <div class="card-icon">🎫✨</div>
+          <h3>Сертификат на впечатления</h3>
+          <p>Полёт в аэротрубе, мастер-класс или спа на двоих.</p>
+        </div>
+        <!-- карточка 3: Украшение -->
+        <div class="card">
+          <div class="card-icon">💎💍</div>
+          <h3>Украшение</h3>
+          <p>Что-то изящное: подвеска, браслет или кольцо с сердечком.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="copyright">© 2025 Love Story</div>
+      <div class="social-links">
+        <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+        <a href="#" class="social-icon" aria-label="Facebook">📘</a>
+        <a href="#" class="social-icon" aria-label="Pinterest">📌</a>
+        <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JavaScript для падающих сердечек (particle effect) + плавность -->
+  <script>
+    (function() {
+      const heartContainer = document.getElementById('heartContainer');
+      const BORDEAUX = '#6B0F1A';
+      const GOLD = '#D4AF37';
+      const BLUSH = '#FFD1DC';
+
+      // Создаем 25 частиц (сердечки/конфетти)
+      for (let i = 0; i < 30; i++) {
+        createHeart();
+      }
+
+      function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart-particle');
+        
+        // Вариации символов: сердечки и маленькие конфетти
+        const symbols = ['❤️', '🧡', '💛', '💖', '💘', '💝', '🥂', '✨', '🍫', '🌸', '💌'];
+        const randomSym = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.textContent = randomSym;
+        
+        // случайный размер от 1rem до 2.8rem
+        const size = 0.9 + Math.random() * 1.6;
+        heart.style.fontSize = size + 'rem';
+        
+        // Случайная горизонтальная позиция (0..100vw)
+        heart.style.left = Math.random() * 100 + '%';
+        
+        // Длительность падения (от 8 до 20 секунд)
+        const duration = 8 + Math.random() * 14;
+        heart.style.animationDuration = duration + 's';
+        
+        // Задержка (чтобы не все сразу)
+        heart.style.animationDelay = Math.random() * 10 + 's';
+        
+        // Цвет может меняться (но сохраняем гамму)
+        const colorRand = Math.random();
+        if (colorRand < 0.5) heart.style.color = BORDEAUX;
+        else if (colorRand < 0.8) heart.style.color = GOLD;
+        else heart.style.color = BLUSH;
+        
+        // небольшая прозрачность уже есть в классе, добавим случайность блеска
+        heart.style.opacity = 0.2 + Math.random() * 0.35;
+        
+        heartContainer.appendChild(heart);
+
+        // удалить после окончания анимации и создать снова (бесконечный цикл)
+        heart.addEventListener('animationend', () => {
+          heart.remove();
+          createHeart(); // новое сердечко взамен
+        });
+      }
+    })();
+
+    // Дополнительно — очень легкая анимация появления карточек (intersection observer не требуется)
+    // Просто добавим микро-эффект на карточки через CSS (уже есть)
+    // кнопка в hero — тоже анимирована
+
+    // Также можно добавить "золотой" блеск на заголовок
+    console.log('Сайт ко Дню всех влюбленных 💕');
+  </script>
+
+  <!-- микро штрих: имитация активной ссылки (заглушки меню не ведут никуда) -->
+  <style>
+    /* доп полировка для футера */
+    .social-icon {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(4px);
+    }
+    .card p {
+      font-style: italic;
+    }
+    .hero p {
+      background: linear-gradient(90deg, rgba(255,209,220,0.2) 0%, rgba(255,255,255,0.7) 70%);
+    }
+    /* золотой акцент на заголовке */
+    .section-title:after {
+      display: inline-block;
+      animation: softShine 2s infinite alternate;
+    }
+    @keyframes softShine {
+      0% { opacity: 0.5; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.2); text-shadow: 0 0 8px gold; }
+    }
+  </style>
+</body>
+</html>
